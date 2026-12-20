@@ -1,0 +1,23 @@
+
+.TH HSH 1
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+hsh is a simple UNIX shell written in C.
+It reads commands and executes programs.
+
+.SH USAGE
+Interactive mode:
+.PP
+.B ./hsh
+
+.PP
+Non-interactive mode:
+.PP
+.B echo "/bin/ls" | ./hsh
+
+.SH AUTHORS
+See the AUTHORS file.
+
