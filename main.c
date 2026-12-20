@@ -2,11 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <string.h>
 #include "shell.h"
 
 /**
- * main - Entry point for simple shell
+ * main - Entry point for the simple shell
  * @argc: Number of arguments
  * @argv: Argument vector
  * @env: Environment variables
@@ -31,11 +30,6 @@ int main(int argc, char **argv, char **env)
 
 		if (getline(&line, &len, stdin) == -1)
 			break;
-
-		line[strcspn(line, "\n")] = '\0';
-
-		if (line[0] == '\0')
-			continue;
 
 		status = run_command(line, argv[0], env);
 	}

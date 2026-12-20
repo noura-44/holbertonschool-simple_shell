@@ -1,26 +1,50 @@
 
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
-#include <sys/types.h>
 #include <sys/wait.h>
 #include "shell.h"
 
 /**
- * run_command - Execute a command in a child process
- * @command: Command path
+ * run_command - Split and execute a command
+ * @line: Input line
+ * @program: Shell program name
+ * @env: Environment variables
+ *
+ * Return: Command exit status
+ */
+int run_command(char *line, char *program, char **env)
+{
+	char *args[64];
+	char *token;
+	int i = 0;
+
+	token = strtok(line, " \t\r\n");
+	while (token != NULL && i < 63)
+	{
+		args[i++] = token;
+		token = strtok(NULL, " \t\r\n");
+	}
+
+	if (i == 0)
+		return (0);
+
+	args[i] = NULL;
+	return (execute_command(args, program, env));
+}
+
+/**
+ * execute_command - Execute a program in a child process
+ * @args: Command arguments
  * @program: Shell program name
  * @env: Environment variables
  *
  * Return: Exit status
  */
-int run_command(char *command, char *program, char **env)
+int execute_command(char **args, char *program, char **env)
 {
 	pid_t pid;
 	int status;
-	char *args[2];
-
-	args[0] = command;
-	args[1] = NULL;
 
 	pid = fork();
 	if (pid == -1)
@@ -28,20 +52,17 @@ int run_command(char *command, char *program, char **env)
 		perror(program);
 		return (1);
 	}
-
 	if (pid == 0)
 	{
-		execve(command, args, env);
+		execve(args[0], args, env);
 		perror(program);
 		_exit(127);
 	}
-
 	if (waitpid(pid, &status, 0) == -1)
 	{
 		perror(program);
 		return (1);
 	}
-
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
 
