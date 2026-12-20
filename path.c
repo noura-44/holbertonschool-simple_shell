@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -80,4 +81,19 @@ free(full);
 }
 free(copy);
 return (NULL);
+}
+
+/**
+ * print_env - print the environment
+ * @env: environment variables
+ *
+ * Return: 0
+ */
+int print_env(char **env)
+{
+int i;
+
+for (i = 0; env[i] != NULL; i++)
+printf("%s\n", env[i]);
+return (0);
 }

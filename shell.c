@@ -32,6 +32,8 @@ return (0);
 args[i] = NULL;
 if (strcmp(args[0], "exit") == 0)
 		return (-1);
+	if (strcmp(args[0], "env") == 0)
+		return (print_env(env));
 	return (execute_command(args, program, env));
 }
 
