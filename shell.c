@@ -30,7 +30,9 @@ if (i == 0)
 return (0);
 
 args[i] = NULL;
-return (execute_command(args, program, env));
+if (strcmp(args[0], "exit") == 0)
+		return (-1);
+	return (execute_command(args, program, env));
 }
 
 /**
